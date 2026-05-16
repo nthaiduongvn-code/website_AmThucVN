@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VN - NƠI ẨM THỰC LÊN TIẾNG   - TÁC GIẢ CODING THÁI DƯƠNG</title>
+<link rel="icon" href="/img/favicon.png" type="image/x-icon">    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="navbar-container">
+        <div class="navbar-logo">
+          <svg class="navbar-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">
+            <rect width="30" height="20" fill="#DA251D"/>
+            <polygon
+              points="15,3.8 16.4,8 20.7,8 17.3,10.6 18.6,14.8 15,12.2 11.4,14.8 12.7,10.6 9.3,8 13.6,8"
+              fill="#FFFF00"
+            />
+          </svg>
+          <span>HƯƠNG VỊ VIỆT</span>
+        </div>
+        <ul class="navbar-menu">
+          <li><a href="#home" class="nav-link active">TRANG CHỦ</a></li>
+          <li><a href="#map" class="nav-link">BẢN ĐỒ VỊ GIÁC</a></li>
+          <li><a href="#games" class="nav-link">TRÒ CHƠI</a></li>
+          <li><a href="#review" class="nav-link">CỘNG ĐỒNG ĐÁNH GIÁ</a></li>
+          <li><a href="#offers" class="nav-link">TRỢ LÝ ẢO</a></li>
+          <li><a href="#contacts" class="nav-link"></a></li>
+        </ul>
+        <div class="navbar-icons">
+          <div class="lang-toggle" id="langToggle" title="Chuyển ngôn ngữ / Switch language">
+            <span class="lang-opt">VI</span>
+            <div class="lang-switch-track">
+              <div class="lang-switch-thumb"></div>
+            </div>
+            <span class="lang-opt">EN</span>
+          </div>
+          <button class="search-btn"><i class="fas fa-search"></i></button>
+          <button class="user-btn"><i class="fas fa-user"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <!-- hero-scene wraps background + text as one true layer that scales together -->
+      <div class="hero-scene">
+        <div
+          class="hero-background"
+          style="
+            background-image: url(&quot;https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&h=1080&fit=crop&quot;);
+          "
+        >
+          <div class="hero-overlay"></div>
+        </div>
+
+        <div class="hero-left">
+          <div class="hero-text">
+            <p class="location-label">MÓN NGON VIỆT NAM</p>
+            <h1 class="hero-title">VIỆT NAM<br />NƠI ẨM THỰC LÊN TIẾNG</h1>
+            <p class="hero-description">
+              Hành trình xuyên qua chiều dài đất nước, nơi mỗi hương vị đều kể
+              một câu chuyện văn hóa, mỗi món ăn là một di sản tâm hồn. Tất cả
+              hội tụ tại đây, nơi ẩm thực thực sự lên tiếng. Hãy để vị giác dẫn
+              lối bạn khám phá bản sắc Việt chân thực nhất.
+            </p>
+            <div class="button-group">
+              <button class="play-btn" id="playBtn">
+                <i class="fas fa-play"></i>
+              </button>
+              <button class="discover-btn">
+                <i class="fas fa-compass"></i> KHÁM PHÁ NGAY
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- /hero-scene -->
+
+      <!-- Right: Cards + Controls -->
+      <div class="hero-right">
+        <div class="featured-destinations" id="featuredCarousel">
+          <!----------- // BÁNH ĐA CUA----------------------------------- -->
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN BẮC · VIỆT NAM"
+            data-title="BÁNH ĐA CUA"
+            data-description="Sự kết hợp hoàn mỹ giữa sợi bánh đa đỏ dẻo dai và nước dùng gạch cua đồng béo ngậy, ngọt thanh. Bát bánh đầy đặn với chả lá lốt thơm nức, tôm tươi và hành phi vàng rộm, mang đến hương vị nồng hậu, mạnh mẽ đặc trưng của người dân miền biển."
+            data-image="/img/banhDaCuaHaiPhong.webp"
+            style="
+              background-image: url(&quot;/img/banhDaCuaHaiPhong.webp&quot;);
+            "
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN BẮC · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>BÁNH ĐA CUA</h3>
+              <p>HẢI PHÒNG</p>
+            </div>
+          </div>
+          <!----------- // Phở hà Nội----------------------------------- -->
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN BẮC · VIỆT NAM"
+            data-title="PHỞ HÀ NỘI"
+            data-description= "Món ăn quốc hồn quốc túy là đại sứ của Việt Nam với nước dùng trong veo, ngọt thanh được ninh từ xương bò cùng các loại thảo mộc truyền thống. Sự hòa quyện giữa bánh phở mềm mại, thịt bò tươi thái mỏng và hành hoa thơm nức tạo nên một trải nghiệm ẩm thực tinh tế, gói trọn chiều sâu văn hóa Hà thành."
+            data-image="/img/phoHaNoi.webp"
+            style="background-image: url(&quot;/img/phoHaNoi.webp&quot;)"
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN BẮC · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>PHỞ HÀ NỘI</h3>
+              <p>HÀ NỘI</p>
+            </div>
+          </div>
+
+          <!----------- // BÁNH XÈO----------------------------------- -->
+
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN TRUNG - MIỀN NAM · VIỆT NAM"
+            data-title="Bánh xèo "
+            data-description="Chiếc bánh nướng chảo xèo xèo vui tai, vỏ ngoài giòn rụm màu vàng nghệ, bên trong nhân tôm thịt, giá đỗ. Cách ăn cuộn cùng bánh tráng và rau cải xanh chấm nước mắm chua ngọt cực kỳ cuốn hút."
+            data-image="/img/banhXeo.png"
+            style="background-image: url(&quot;/img/banhXeo.png&quot;)"
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN TRUNG - MIỀN NAM · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>BÁNH XÈO</h3>
+              <p>MIỀN TRUNG - MIỀN NAM</p>
+            </div>
+          </div>
+
+          <!----------- // BÁNH BÈO----------------------------------- -->
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM"
+            data-title="BÁNH BÈO"
+            data-description="Những chén bánh trắng ngần, dẻo mịn từ bột gạo, phủ tôm chấy cháy vàng và da heo giòn rụm. Khi rưới nước mắm cay nồng vị ớt xanh, món ăn tạo nên sự hòa quyện hoàn hảo giữa nét mộc mạc và tinh tế, gói trọn hồn cốt ẩm thực cung đình Huế trong từng thìa nhỏ."
+            data-image="/img/banhBeo.png"
+            style="background-image: url(&quot;/img/banhBeo.png&quot;)"
+          >
+            <span class="card-location">ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM</span>
+            <div class="card-content">
+              <h3>BÁNH BÈO</h3>
+              <p>THỪA THIÊN HUẾ</p>
+            </div>
+          </div>
+
+          <!----------- // BÚN CHẢ ----------------------------------- -->
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN BẮC · VIỆT NAM"
+            data-title="BÚN CHẢ HÀ NỘI"
+            data-description="Những viên thịt heo băm nhỏ và thịt ba chỉ nướng trên than hoa thơm lừng, ăn cùng bún rối và nước mắm pha chua ngọt, su hào đu đủ muối xổi."
+            data-image="/img/bunCha.png"
+            style="background-image: url(&quot;/img/bunCha.png&quot;)"
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN BẮC · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>BÚN CHẢ</h3>
+              <p>HÀ NỘI</p>
+            </div>
+          </div>
+
+          <!----------- // MÌ QUẢNG----------------------------------- -->
+
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM"
+            data-title="MÌ QUẢNG"
+            data-description="Món ăn mộc mạc với sợi mì vàng óng dai mềm, hòa quyện cùng nước lèo xâm xấp đậm đà từ tôm thịt. Điểm xuyết thêm vị bùi của lạc rang, độ giòn của bánh tráng và rau sống Trà Quế tươi mát, tạo nên một chỉnh thể hương vị hài hòa, gói trọn tình cảm và bản sắc của người dân xứ Quảng."
+            data-image="/img/miQuang.png"
+            style="background-image: url(&quot;/img/miQuang.png&quot;)"
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>MÌ QUẢNG</h3>
+              <p>QUẢNG NAM</p>
+            </div>
+          </div>
+          <!----------- // Hủ tiếu----------------------------------- -->
+
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN NAM · VIỆT NAM"
+            data-title="HỦ TIẾU NAM VANG"
+            data-description="Tô hủ tiếu thanh ngọt từ xương heo và tôm khô, sợi dai mềm, topping phong phú gồm thịt bằm, lòng heo, tôm tươi và hành phi vàng giòn."
+            data-image="/img/huTieu.png"
+            style="
+              background-image: url(&quot;/img/huTieu.png&quot;);
+            "
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN NAM · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>HỦ TIẾU</h3>
+              <p>NAM VANG</p>
+            </div>
+          </div>
+
+          <!----------- // NEM CHUA----------------------------------- -->
+
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM"
+            data-title="NEM CHUA"
+            data-description="Nếu Phở là biểu tượng của sự tinh tế, thì Nem Chua Thanh Hóa chính là đại diện cho sự sáng tạo độc đáo trong cách chế biến thực phẩm sống của người Việt. Đây không chỉ là một món ăn, mà là một món quà gói trọn niềm tự hào của vùng đất miền Trung nắng gió."
+            data-image="/img/nemChua.png"
+            style="background-image: url(&quot;/img/nemChua.png&quot;)"
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>NEM CHUA</h3>
+              <p>THANH HÓA</p>
+            </div>
+          </div>
+
+          <!----------- // cơm tấm----------------------------------- -->
+
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN NAM · VIỆT NAM"
+            data-title="CƠM TẤM"
+            data-description="Hạt gạo tấm tơi xốp kết hợp cùng sườn cốt lết nướng mật ong thơm nức, chả trứng bùi béo và bì heo dai giòn. Điểm nhấn là chén nước mắm kẹo ngọt cay và mỡ hành bóng bẩy, tạo nên hương vị đặc trưng phóng khoáng, món ăn "phải thử" khi đến với thành phố không ngủ."
+            data-image="/img/comTam.png"
+            style="background-image: url(&quot;/img/comTam.png&quot;)"
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN NAM · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>CƠM TẤM</h3>
+              <p>SÀI GÒN</p>
+            </div>
+          </div>
+          <!----------- // CAO LẦU----------------------------------- -->
+
+          <div
+            class="destination-card"
+            data-location="ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM"
+            data-title="CAO LẦU"
+            data-description="Sợi mì tròn vàng đục đặc trưng có độ dai sần sật, ăn kèm với thịt xíu đậm đà, tóp mỡ giòn tan và rau sống trà quế thanh mát. Sự độc đáo từ nước tro củi Cù Lao Chàm và nước giếng cổ Bá Lễ đã tạo nên một món ăn độc bản, kết tinh trọn vẹn vẻ đẹp hoài cổ của di sản Hội An."
+            data-image="/img/caoLau.png"
+            style="background-image: url(&quot;/img/caoLau.png&quot;)"
+          >
+            <span class="card-location"
+              >ĐẶC SẢN ẨM THỰC MIỀN TRUNG · VIỆT NAM</span
+            >
+            <div class="card-content">
+              <h3>CAO LẦU</h3>
+              <p>QUẢNG NAM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <button class="carousel-btn prev" id="prevBtn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="carousel-btn next" id="nextBtn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+          <div class="carousel-counter">01</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== JOURNEY INTRO ========== -->
+    <section class="journey-intro" id="journey">
+      <div class="journey-inner">
+        <div class="journey-badge anim-fade-up">HÀNH TRÌNH VỊ GIÁC</div>
+        <h2 class="journey-title anim-fade-up">
+          KHÁM PHÁ ẨM THỰC<br>
+          <span class="title-accent">3 MIỀN VIỆT NAM</span>
+        </h2>
+        <p class="journey-desc anim-fade-up">
+          Từ núi rừng Tây Bắc hùng vĩ đến đồng bằng sông Cửu Long trù phú, mỗi vùng đất
+          Việt Nam mang một bản sắc ẩm thực riêng biệt và độc đáo. Hãy cùng khám phá
+          hành trình vị giác xuyên suốt chiều dài đất nước.
+        </p>
+        <div class="stats-row anim-fade-up">
+          <div class="stat-item">
+            <i class="fas fa-map-marker-alt stat-icon-wrap"></i>
+            <span class="stat-num" data-target="63">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Tỉnh Thành</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-utensils stat-icon-wrap"></i>
+            <span class="stat-num" data-target="500">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Món Đặc Sản</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-users stat-icon-wrap"></i>
+            <span class="stat-num" data-target="54">0</span><span class="stat-plus"></span>
+            <span class="stat-label">Dân Tộc</span>
+          </div>
+          <div class="stat-item">
+            <i class="fas fa-award stat-icon-wrap"></i>
+            <span class="stat-num" data-target="12">0</span><span class="stat-plus"></span>
+            <span class="stat-label">Di Sản UNESCO</span>
+          </div>
+        </div>
+        <div class="region-nav anim-fade-up">
+          <a href="#north-section" class="region-nav-card north-card">
+            <div class="rnc-icon"><i class="fas fa-mountain"></i></div>
+            <div class="rnc-body">
+              <span class="rnc-title">MIỀN BẮC</span>
+              <span class="rnc-sub">Hà Nội · Hải Phòng · Lào Cai</span>
+            </div>
+            <i class="fas fa-arrow-right rnc-arrow"></i>
+          </a>
+          <a href="#central-section" class="region-nav-card central-card">
+            <div class="rnc-icon"><i class="fas fa-umbrella-beach"></i></div>
+            <div class="rnc-body">
+              <span class="rnc-title">MIỀN TRUNG</span>
+              <span class="rnc-sub">Huế · Đà Nẵng · Hội An</span>
+            </div>
+            <i class="fas fa-arrow-right rnc-arrow"></i>
+          </a>
+          <a href="#south-section" class="region-nav-card south-card">
+            <div class="rnc-icon"><i class="fas fa-seedling"></i></div>
+            <div class="rnc-body">
+              <span class="rnc-title">MIỀN NAM</span>
+              <span class="rnc-sub">Sài Gòn · Cần Thơ · Cà Mau</span>
+            </div>
+            <i class="fas fa-arrow-right rnc-arrow"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MIỀN BẮC ========== -->
+    <section class="region-section" id="north-section">
+      <div class="rg-bg-stripe north-stripe"></div>
+      <div class="region-wrap">
+        <div class="region-header anim-fade-left">
+          <span class="rg-tag">01 · MIỀN BẮC</span>
+          <h2 class="rg-title">TINH HOA ẨM THỰC<br><em>BẮC BỘ</em></h2>
+          <p class="rg-desc">
+            Thanh tao, tinh tế — nước dùng trong veo, gia vị cân bằng nhẹ nhàng, phản
+            ánh bản sắc văn hoá Kinh kỳ ngàn năm văn hiến. Mỗi bát phở, mỗi đĩa bún
+            chả đều là cả một nghệ thuật.
+          </p>
+        </div>
+        <div class="dishes-grid" id="northGrid">
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/phoHaNoi.webp')">
+              <span class="dish-province">Hà Nội</span>
+            </div>
+            <div class="dish-body">
+              <h3>PHỞ BÒ HÀ NỘI</h3>
+              <p>Nước dùng trong veo ninh từ xương bò, bánh phở mềm mại và thịt bò tươi thái mỏng — biểu tượng ẩm thực Hà Thành.</p>
+              <span class="dish-tag">Súp · Bún Phở</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/bunCha.png')">
+              <span class="dish-province">Hà Nội</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÚN CHẢ HÀ NỘI</h3>
+              <p>Thịt nướng than hoa thơm lừng, nước mắm chua ngọt hài hoà và bún rối tơi xốp — đặc sản vỉa hè kinh điển.</p>
+              <span class="dish-tag">Nướng · Bún</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/banhDaCuaHaiPhong.webp')">
+              <span class="dish-province">Hải Phòng</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÁNH ĐA CUA HẢI PHÒNG</h3>
+              <p>Sợi bánh đa đỏ dẻo dai, nước dùng gạch cua đồng béo ngậy và chả lá lốt thơm nức — hương vị biển miền Bắc.</p>
+              <span class="dish-tag">Bún Phở · Hải Sản</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/nemChua.png')">
+              <span class="dish-province">Thanh Hóa</span>
+            </div>
+            <div class="dish-body">
+              <h3>NEM CHUA THANH HÓA</h3>
+              <p>Thịt heo lên men chua tự nhiên, gói lá chuối xanh mướt — nghệ thuật chế biến truyền thống đặc sắc của người Bắc Trung Bộ.</p>
+              <span class="dish-tag">Lên Men · Đặc Sản</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#7B3F00;--c2:#D2691E">
+              <div class="dish-emoji-big">🐟</div>
+              <span class="dish-province">Hà Nội</span>
+            </div>
+            <div class="dish-body">
+              <h3>CHẢ CÁ LÃ VỌNG</h3>
+              <p>Cá lăng tươi ướp nghệ nướng chảo mỡ sôi ngay trên bàn, ăn kèm bún, thì là thơm và mắm tôm nồng đượm đặc trưng.</p>
+              <span class="dish-tag">Chiên Nướng · Cá</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#8B7500;--c2:#FFD700">
+              <div class="dish-emoji-big">🍚</div>
+              <span class="dish-province">Hà Nội</span>
+            </div>
+            <div class="dish-body">
+              <h3>XÔI XÉO</h3>
+              <p>Xôi nếp vàng ươm từ bột nghệ, phủ đậu xanh tán nhuyễn mịn và hành phi vàng giòn — món sáng quen thuộc của Hà Nội.</p>
+              <span class="dish-tag">Xôi · Ăn Sáng</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MIỀN TRUNG ========== -->
+    <section class="region-section section-alt" id="central-section">
+      <div class="rg-bg-stripe central-stripe"></div>
+      <div class="region-wrap">
+        <div class="region-header anim-fade-right">
+          <span class="rg-tag">02 · MIỀN TRUNG</span>
+          <h2 class="rg-title">DI SẢN VỊ GIÁC<br><em>MIỀN TRUNG</em></h2>
+          <p class="rg-desc">
+            Đậm đà, sắc nét và tinh tế — nơi ẩm thực cung đình Huế cổ kính gặp gỡ
+            phố cổ Hội An thơ mộng và biển cả Đà Nẵng phóng khoáng.
+          </p>
+        </div>
+        <div class="dishes-grid" id="centralGrid">
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#6B0000;--c2:#B22222">
+              <div class="dish-emoji-big">🍜</div>
+              <span class="dish-province">Huế</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÚN BÒ HUẾ</h3>
+              <p>Nước dùng sả cay nồng đặc trưng, thịt bò bắp và giò heo mềm tan — vị cay ấm áp đặc trưng của cố đô Huế.</p>
+              <span class="dish-tag">Bún · Cay Nồng</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/banhBeo.png')">
+              <span class="dish-province">Huế</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÁNH BÈO HUẾ</h3>
+              <p>Chén bánh bột gạo trắng ngần, tôm chấy hồng và da heo giòn rụm, rưới nước mắm cay — tinh hoa ẩm thực cung đình.</p>
+              <span class="dish-tag">Bánh · Cung Đình</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/miQuang.png')">
+              <span class="dish-province">Quảng Nam</span>
+            </div>
+            <div class="dish-body">
+              <h3>MÌ QUẢNG</h3>
+              <p>Sợi mì vàng óng dai mềm, nước lèo xâm xấp đậm đà, lạc rang bùi và bánh tráng giòn — hồn cốt xứ Quảng.</p>
+              <span class="dish-tag">Mì · Đặc Sản</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/caoLau.png')">
+              <span class="dish-province">Hội An</span>
+            </div>
+            <div class="dish-body">
+              <h3>CAO LẦU HỘI AN</h3>
+              <p>Sợi mì tro Cù Lao Chàm sần sật, thịt xíu đậm đà và tóp mỡ giòn — bản sắc ẩm thực độc bản của phố cổ.</p>
+              <span class="dish-tag">Mì · Di Sản</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/banhXeo.png')">
+              <span class="dish-province">Đà Nẵng</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÁNH XÈO</h3>
+              <p>Vỏ bánh nghệ giòn rụm vàng óng, nhân tôm thịt phong phú, cuộn rau sống chấm nước mắm chua ngọt hấp dẫn.</p>
+              <span class="dish-tag">Chiên · Cuốn</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#5C3A1E;--c2:#C88B3A">
+              <div class="dish-emoji-big">🥖</div>
+              <span class="dish-province">Hội An</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÁNH MÌ HỘI AN</h3>
+              <p>Vỏ bánh giòn tan thơm lừng, nhân pate béo ngậy, chả lụa, rau thơm và tương ớt — huyền thoại đường phố thế giới.</p>
+              <span class="dish-tag">Bánh Mì · Đường Phố</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MIỀN NAM ========== -->
+    <section class="region-section" id="south-section">
+      <div class="rg-bg-stripe south-stripe"></div>
+      <div class="region-wrap">
+        <div class="region-header anim-fade-left">
+          <span class="rg-tag">03 · MIỀN NAM</span>
+          <h2 class="rg-title">PHÓNG KHOÁNG VỊ<br><em>NAM BỘ</em></h2>
+          <p class="rg-desc">
+            Ngọt ngào, đa sắc và phong phú — đất trời phương Nam ban tặng nguyên liệu
+            tươi ngon quanh năm, tạo nên ẩm thực chan chứa sức sống của vùng sông nước.
+          </p>
+        </div>
+        <div class="dishes-grid" id="southGrid">
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/comTam.png')">
+              <span class="dish-province">Sài Gòn</span>
+            </div>
+            <div class="dish-body">
+              <h3>CƠM TẤM SÀI GÒN</h3>
+              <p>Gạo tấm tơi xốp, sườn nướng mật ong thơm nức, chả trứng mịn và nước mắm kẹo ngọt cay — linh hồn bữa sáng Sài Gòn.</p>
+              <span class="dish-tag">Cơm · Nướng</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img" style="background-image:url('/img/huTieu.png')">
+              <span class="dish-province">Sài Gòn</span>
+            </div>
+            <div class="dish-body">
+              <h3>HỦ TIẾU NAM VANG</h3>
+              <p>Nước dùng xương heo thanh ngọt trong vắt, sợi dai mềm, tôm cá phong phú và hành phi vàng thơm giòn.</p>
+              <span class="dish-tag">Hủ Tiếu · Nam Vang</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#1A5C1A;--c2:#4CAF50">
+              <div class="dish-emoji-big">🫓</div>
+              <span class="dish-province">Vũng Tàu</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÁNH KHỌT VŨNG TÀU</h3>
+              <p>Bánh bột gạo chiên giòn hình tròn nhỏ xinh, nhân tôm tươi và đậu xanh, ăn kèm rau sống và nước chấm thanh mát.</p>
+              <span class="dish-tag">Chiên · Hải Sản</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#7B3F00;--c2:#FF6B35">
+              <div class="dish-emoji-big">🍲</div>
+              <span class="dish-province">Miền Tây</span>
+            </div>
+            <div class="dish-body">
+              <h3>LẨU MẮM MIỀN TÂY</h3>
+              <p>Nồi lẩu bốc hơi nghi ngút với nước lèo mắm cá đồng đậm đà, rau đồng xanh mướt và cá tươi sông nước Cửu Long.</p>
+              <span class="dish-tag">Lẩu · Đặc Sản</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#4A1580;--c2:#9B59B6">
+              <div class="dish-emoji-big">🍜</div>
+              <span class="dish-province">Cần Thơ</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÚN MẮM CẦN THƠ</h3>
+              <p>Nước lèo mắm cá linh sánh đậm vị, bún tươi trắng mịn, tôm cá đồng và rau muống giòn — tinh tuý sông nước miền Tây.</p>
+              <span class="dish-tag">Bún · Mắm Cá</span>
+            </div>
+          </div>
+          <div class="dish-card">
+            <div class="dish-img dish-gradient" style="--c1:#005B5B;--c2:#00B894">
+              <div class="dish-emoji-big">🥮</div>
+              <span class="dish-province">Sóc Trăng</span>
+            </div>
+            <div class="dish-body">
+              <h3>BÁNH CỐNG SÓC TRĂNG</h3>
+              <p>Vỏ bánh giòn tan chiên ngập dầu vàng ruộm, nhân đậu xanh, thịt heo và tôm tươi — đặc sản văn hoá Khmer Nam Bộ.</p>
+              <span class="dish-tag">Chiên · Khmer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TỈNH THÀNH NỔI BẬT ========== -->
+    <section class="provinces-section" id="provinces">
+      <div class="prov-inner">
+        <div class="prov-header anim-fade-up">
+          <span class="section-tag-sm">ĐẶC SẢN TỈNH THÀNH</span>
+          <h2 class="prov-title">MỖI TỈNH MỘT VỊ RIÊNG</h2>
+          <p class="prov-desc">Từ Hà Giang đến Cà Mau, mỗi tỉnh thành Việt Nam đều tự hào với những món ăn chỉ nơi đó mới có được.</p>
+        </div>
+        <div class="provinces-grid" id="provGrid">
+          <div class="prov-card" style="--delay:0s">
+            <div class="prov-flag north-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Hà Nội</h4>
+              <p class="prov-dishes">Phở Bò · Bún Chả · Chả Cá Lã Vọng · Bún Thang · Xôi Xéo</p>
+              <span class="prov-region-badge north-badge">Miền Bắc</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.1s">
+            <div class="prov-flag north-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Hải Phòng</h4>
+              <p class="prov-dishes">Bánh Đa Cua · Bánh Mì Cay · Nem Cua Bể · Bún Cá</p>
+              <span class="prov-region-badge north-badge">Miền Bắc</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.2s">
+            <div class="prov-flag north-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Thanh Hóa</h4>
+              <p class="prov-dishes">Nem Chua · Bánh Khoái · Canh Lươn · Nem Bê</p>
+              <span class="prov-region-badge north-badge">Miền Bắc</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.3s">
+            <div class="prov-flag central-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Thừa Thiên Huế</h4>
+              <p class="prov-dishes">Bún Bò · Bánh Bèo · Cơm Hến · Bánh Nậm · Mè Xửng</p>
+              <span class="prov-region-badge central-badge">Miền Trung</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.4s">
+            <div class="prov-flag central-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Đà Nẵng</h4>
+              <p class="prov-dishes">Mì Quảng · Bánh Xèo · Bê Thui Cầu Mống · Bánh Tráng Cuốn</p>
+              <span class="prov-region-badge central-badge">Miền Trung</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.5s">
+            <div class="prov-flag central-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Quảng Nam</h4>
+              <p class="prov-dishes">Cao Lầu · Mì Quảng · Bánh Mì Hội An · Hoành Thánh</p>
+              <span class="prov-region-badge central-badge">Miền Trung</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.6s">
+            <div class="prov-flag south-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">TP. Hồ Chí Minh</h4>
+              <p class="prov-dishes">Cơm Tấm · Hủ Tiếu · Bánh Mì · Bò Kho · Chè</p>
+              <span class="prov-region-badge south-badge">Miền Nam</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.7s">
+            <div class="prov-flag south-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Cần Thơ</h4>
+              <p class="prov-dishes">Bún Mắm · Bánh Tét · Hủ Tiếu · Bánh Cống · Nem Nướng</p>
+              <span class="prov-region-badge south-badge">Miền Nam</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.8s">
+            <div class="prov-flag south-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Vũng Tàu</h4>
+              <p class="prov-dishes">Bánh Khọt · Bánh Canh Ghẹ · Lẩu Hải Sản · Gỏi Cá Mai</p>
+              <span class="prov-region-badge south-badge">Miền Nam</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:0.9s">
+            <div class="prov-flag south-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">An Giang</h4>
+              <p class="prov-dishes">Lẩu Mắm · Mắm Cá Linh · Bún Cá Châu Đốc · Bánh Phồng</p>
+              <span class="prov-region-badge south-badge">Miền Nam</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:1s">
+            <div class="prov-flag north-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Lào Cai</h4>
+              <p class="prov-dishes">Thắng Cố · Cá Hồi Sapa · Thịt Trâu Gác Bếp · Phở Chua</p>
+              <span class="prov-region-badge north-badge">Miền Bắc</span>
+            </div>
+          </div>
+          <div class="prov-card" style="--delay:1.1s">
+            <div class="prov-flag central-flag"></div>
+            <div class="prov-content">
+              <h4 class="prov-name">Nghệ An</h4>
+              <p class="prov-dishes">Lươn Nướng Trui · Tương Bần · Nhút Thanh Chương · Cháo Lươn</p>
+              <span class="prov-region-badge central-badge">Miền Trung</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <svg class="footer-flag" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20">
+            <rect width="30" height="20" fill="#DA251D"/>
+            <polygon points="15,3.8 16.4,8 20.7,8 17.3,10.6 18.6,14.8 15,12.2 11.4,14.8 12.7,10.6 9.3,8 13.6,8" fill="#FFFF00"/>
+          </svg>
+          <span>HƯƠNG VỊ VIỆT</span>
+        </div>
+        <p class="footer-tagline">Nơi ẩm thực Việt Nam thực sự lên tiếng</p>
+        <p class="footer-credit">© 2025 · Tác giả: Thái Dương</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
