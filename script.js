@@ -757,6 +757,507 @@ document
   .querySelectorAll(".stat-num[data-target]")
   .forEach((el) => counterObserver.observe(el));
 
+// ==================== USER DROPDOWN ====================
+
+const userMenuWrap = document.getElementById("userMenuWrap");
+const userBtn      = document.getElementById("userBtn");
+const userDropdown = document.getElementById("userDropdown");
+const udGuest      = document.getElementById("udGuest");
+const udUser       = document.getElementById("udUser");
+const loginBtn     = document.getElementById("loginBtn");
+const registerBtn  = document.getElementById("registerBtn");
+const logoutBtn    = document.getElementById("logoutBtn");
+
+let isLoggedIn = false;
+
+function openDropdown() {
+  userDropdown.classList.add("is-open");
+}
+
+function closeDropdown() {
+  userDropdown.classList.remove("is-open");
+}
+
+function setLoggedIn(name, email) {
+  isLoggedIn = true;
+  document.getElementById("udName").textContent  = name;
+  document.getElementById("udEmail").textContent = email;
+  // Avatar: initials từ tên
+  const initials = name.split(" ").map(w => w[0]).slice(-2).join("").toUpperCase();
+  document.getElementById("udAvatar").textContent = initials;
+
+  udGuest.style.display = "none";
+  udUser.style.display  = "block";
+  userBtn.classList.add("is-logged-in");
+  userBtn.querySelector("i").className = "fas fa-user-check";
+}
+
+function setLoggedOut() {
+  isLoggedIn = false;
+  udUser.style.display  = "none";
+  udGuest.style.display = "";
+  userBtn.classList.remove("is-logged-in");
+  userBtn.querySelector("i").className = "fas fa-user";
+}
+
+userBtn?.addEventListener("click", (e) => {
+  e.stopPropagation();
+  userDropdown.classList.contains("is-open") ? closeDropdown() : openDropdown();
+});
+
+// Đóng khi click ngoài
+document.addEventListener("click", (e) => {
+  if (!userMenuWrap?.contains(e.target)) closeDropdown();
+});
+
+loginBtn?.addEventListener("click", () => {
+  closeDropdown();
+  openAuthModal("login");
+});
+
+registerBtn?.addEventListener("click", () => {
+  closeDropdown();
+  openAuthModal("register");
+});
+
+logoutBtn?.addEventListener("click", () => {
+  setLoggedOut();
+  closeDropdown();
+});
+
+// ==================== AUTH MODAL LOGIC ====================
+
+const authOverlay  = document.getElementById("authOverlay");
+const authClose    = document.getElementById("authClose");
+const loginPanel   = document.getElementById("loginPanel");
+const registerPanel = document.getElementById("registerPanel");
+const goRegister   = document.getElementById("goRegister");
+const goLogin      = document.getElementById("goLogin");
+const loginForm    = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const pwStrength   = document.getElementById("pwStrength");
+const pwLabel      = document.getElementById("pwLabel");
+
+function openAuthModal(panel = "login") {
+  showPanel(panel, false);
+  authOverlay.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeAuthModal() {
+  authOverlay.classList.remove("is-open");
+  document.body.style.overflow = "";
+  setTimeout(() => {
+    resetForm(loginForm);
+    resetForm(registerForm);
+    if (pwStrength) pwStrength.removeAttribute("data-level");
+    if (pwLabel) pwLabel.textContent = "";
+  }, 300);
+}
+
+function showPanel(name, fromRight = true) {
+  const show = name === "login" ? loginPanel : registerPanel;
+  const hide = name === "login" ? registerPanel : loginPanel;
+  hide.style.display = "none";
+  show.style.display = "";
+  show.classList.remove("slide-left");
+  void show.offsetWidth; // reflow để restart animation
+  if (!fromRight) show.classList.add("slide-left");
+  else show.classList.remove("slide-left");
+}
+
+// Mở / đóng
+authClose?.addEventListener("click", closeAuthModal);
+authOverlay?.addEventListener("click", (e) => {
+  if (e.target === authOverlay) closeAuthModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeAuthModal();
+});
+
+// Chuyển panel
+goRegister?.addEventListener("click", () => showPanel("register", true));
+goLogin?.addEventListener("click", () => showPanel("login", false));
+
+// ── Hiện / ẩn mật khẩu ──
+document.querySelectorAll(".toggle-pw").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const input = btn.previousElementSibling;
+    const isText = input.type === "text";
+    input.type = isText ? "password" : "text";
+    btn.querySelector("i").className = isText ? "fas fa-eye" : "fas fa-eye-slash";
+  });
+});
+
+// ── Độ mạnh mật khẩu ──
+function calcStrength(pw) {
+  let score = 0;
+  if (pw.length >= 8)  score++;
+  if (pw.length >= 12) score++;
+  if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+  if (/[0-9]/.test(pw)) score++;
+  if (/[^A-Za-z0-9]/.test(pw)) score++;
+  if (score <= 1) return 1;
+  if (score === 2) return 2;
+  if (score === 3) return 3;
+  return 4;
+}
+
+const strengthLabels = ["", "Yếu", "Trung bình", "Khá mạnh", "Rất mạnh"];
+
+document.getElementById("regPassword")?.addEventListener("input", function () {
+  if (!pwStrength) return;
+  const val = this.value;
+  if (!val) {
+    pwStrength.removeAttribute("data-level");
+    if (pwLabel) pwLabel.textContent = "";
+    return;
+  }
+  const level = calcStrength(val);
+  pwStrength.dataset.level = level;
+  if (pwLabel) pwLabel.textContent = strengthLabels[level];
+});
+
+// ── Validation helpers ──
+function setError(fieldEl, msg) {
+  fieldEl.classList.add("has-error");
+  fieldEl.classList.remove("is-valid");
+  fieldEl.querySelector(".field-error").textContent = msg;
+}
+
+function setValid(fieldEl) {
+  fieldEl.classList.remove("has-error");
+  fieldEl.classList.add("is-valid");
+  fieldEl.querySelector(".field-error").textContent = "";
+}
+
+function resetForm(form) {
+  if (!form) return;
+  form.reset();
+  form.querySelectorAll(".auth-field").forEach((f) => {
+    f.classList.remove("has-error", "is-valid");
+    f.querySelector(".field-error").textContent = "";
+  });
+}
+
+function isValidEmail(v) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+}
+
+// ── Submit đăng nhập ──
+loginForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  let ok = true;
+
+  const emailField = document.getElementById("lf-email");
+  const pwField    = document.getElementById("lf-password");
+  const email = document.getElementById("loginEmail").value.trim();
+  const pw    = document.getElementById("loginPassword").value;
+
+  if (!email) { setError(emailField, "Vui lòng nhập email."); ok = false; }
+  else if (!isValidEmail(email)) { setError(emailField, "Email không hợp lệ."); ok = false; }
+  else setValid(emailField);
+
+  if (!pw) { setError(pwField, "Vui lòng nhập mật khẩu."); ok = false; }
+  else if (pw.length < 6) { setError(pwField, "Mật khẩu tối thiểu 6 ký tự."); ok = false; }
+  else setValid(pwField);
+
+  if (!ok) return;
+
+  // Giả lập đăng nhập thành công (sẽ kết nối backend sau)
+  const submitBtn = loginForm.querySelector(".auth-submit");
+  submitBtn.classList.add("loading");
+  submitBtn.querySelector(".submit-text").textContent = "Đang xử lý...";
+
+  setTimeout(() => {
+    submitBtn.classList.remove("loading");
+    submitBtn.querySelector(".submit-text").textContent = "Đăng nhập";
+    const name = email.split("@")[0].replace(/[._]/g, " ");
+    const displayName = name.charAt(0).toUpperCase() + name.slice(1);
+    setLoggedIn(displayName, email);
+    closeAuthModal();
+  }, 1200);
+});
+
+// ── Submit đăng ký ──
+registerForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  let ok = true;
+
+  const nameField    = document.getElementById("rf-name");
+  const emailField   = document.getElementById("rf-email");
+  const pwField      = document.getElementById("rf-password");
+  const confirmField = document.getElementById("rf-confirm");
+
+  const name    = document.getElementById("regName").value.trim();
+  const email   = document.getElementById("regEmail").value.trim();
+  const pw      = document.getElementById("regPassword").value;
+  const confirm = document.getElementById("regConfirm").value;
+
+  if (!name || name.length < 2) { setError(nameField, "Vui lòng nhập họ và tên."); ok = false; }
+  else setValid(nameField);
+
+  if (!email) { setError(emailField, "Vui lòng nhập email."); ok = false; }
+  else if (!isValidEmail(email)) { setError(emailField, "Email không hợp lệ."); ok = false; }
+  else setValid(emailField);
+
+  if (!pw) { setError(pwField, "Vui lòng nhập mật khẩu."); ok = false; }
+  else if (pw.length < 8) { setError(pwField, "Mật khẩu tối thiểu 8 ký tự."); ok = false; }
+  else setValid(pwField);
+
+  if (!confirm) { setError(confirmField, "Vui lòng xác nhận mật khẩu."); ok = false; }
+  else if (pw && confirm !== pw) { setError(confirmField, "Mật khẩu không khớp."); ok = false; }
+  else if (pw) setValid(confirmField);
+
+  if (!ok) return;
+
+  const submitBtn = registerForm.querySelector(".auth-submit");
+  submitBtn.classList.add("loading");
+  submitBtn.querySelector(".submit-text").textContent = "Đang tạo tài khoản...";
+
+  setTimeout(() => {
+    submitBtn.classList.remove("loading");
+    submitBtn.querySelector(".submit-text").textContent = "Đăng ký";
+    setLoggedIn(name, email);
+    closeAuthModal();
+  }, 1400);
+});
+
+// ==================== FORGOT PASSWORD FLOW ====================
+
+const forgotPanel   = document.getElementById("forgotPanel");
+const otpPanel      = document.getElementById("otpPanel");
+const newPwPanel    = document.getElementById("newPwPanel");
+const successPanel  = document.getElementById("successPanel");
+const forgotForm    = document.getElementById("forgotForm");
+const otpForm       = document.getElementById("otpForm");
+const newPwForm     = document.getElementById("newPwForm");
+const otpBoxes      = document.querySelectorAll(".otp-box");
+const otpResendBtn  = document.getElementById("otpResend");
+const otpCountdown  = document.getElementById("otpCountdown");
+const otpTargetEmail = document.getElementById("otpTargetEmail");
+const otpError      = document.getElementById("otpError");
+const newPwStrength = document.getElementById("newPwStrength");
+const newPwLabel    = document.getElementById("newPwLabel");
+
+let otpTimer = null;
+let forgotEmail = "";
+// Mã OTP giả để demo (backend sẽ xử lý sau)
+const DEMO_OTP = "123456";
+
+// ── Mở panel quên mật khẩu ──
+document.querySelector(".auth-forgot")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  showPanel("forgot", true);
+});
+
+document.getElementById("backToLogin")?.addEventListener("click", () => {
+  clearOtpTimer();
+  showPanel("login", false);
+});
+
+document.getElementById("backToForgot")?.addEventListener("click", () => {
+  clearOtpTimer();
+  resetOtp();
+  showPanel("forgot", false);
+});
+
+// ── Bước 1: Gửi email ──
+forgotForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const emailField = document.getElementById("ff-email");
+  const val = document.getElementById("forgotEmail").value.trim();
+
+  if (!val) { setError(emailField, "Vui lòng nhập email."); return; }
+  if (!isValidEmail(val)) { setError(emailField, "Email không hợp lệ."); return; }
+  setValid(emailField);
+
+  forgotEmail = val;
+  const btn = forgotForm.querySelector(".auth-submit");
+  btn.classList.add("loading");
+  btn.querySelector(".submit-text").textContent = "Đang gửi...";
+
+  setTimeout(() => {
+    btn.classList.remove("loading");
+    btn.querySelector(".submit-text").textContent = "Gửi mã xác nhận";
+    if (otpTargetEmail) otpTargetEmail.textContent = forgotEmail;
+    showPanel("otp", true);
+    startOtpTimer();
+    setTimeout(() => otpBoxes[0]?.focus(), 300);
+  }, 1100);
+});
+
+// ── OTP: điều hướng giữa các ô ──
+otpBoxes.forEach((box, i) => {
+  box.addEventListener("input", () => {
+    const v = box.value.replace(/\D/g, "");
+    box.value = v;
+    box.classList.toggle("is-filled", !!v);
+    if (v && i < otpBoxes.length - 1) otpBoxes[i + 1].focus();
+    if (otpError) otpError.textContent = "";
+  });
+
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace" && !box.value && i > 0) {
+      otpBoxes[i - 1].value = "";
+      otpBoxes[i - 1].classList.remove("is-filled");
+      otpBoxes[i - 1].focus();
+    }
+  });
+
+  box.addEventListener("paste", (e) => {
+    e.preventDefault();
+    const text = e.clipboardData.getData("text").replace(/\D/g, "").slice(0, 6);
+    [...text].forEach((ch, j) => {
+      if (otpBoxes[j]) {
+        otpBoxes[j].value = ch;
+        otpBoxes[j].classList.add("is-filled");
+      }
+    });
+    const next = Math.min(text.length, otpBoxes.length - 1);
+    otpBoxes[next]?.focus();
+  });
+});
+
+// ── OTP: đếm ngược & gửi lại ──
+function startOtpTimer(seconds = 60) {
+  clearOtpTimer();
+  let remaining = seconds;
+  if (otpCountdown) otpCountdown.textContent = remaining;
+  if (otpResendBtn) otpResendBtn.disabled = true;
+
+  otpTimer = setInterval(() => {
+    remaining--;
+    if (otpCountdown) otpCountdown.textContent = remaining;
+    if (remaining <= 0) {
+      clearOtpTimer();
+      if (otpResendBtn) {
+        otpResendBtn.disabled = false;
+        otpResendBtn.textContent = "Gửi lại mã";
+      }
+    }
+  }, 1000);
+}
+
+function clearOtpTimer() {
+  clearInterval(otpTimer);
+}
+
+function resetOtp() {
+  otpBoxes.forEach((b) => { b.value = ""; b.classList.remove("is-filled", "otp-shake"); });
+  if (otpError) otpError.textContent = "";
+  if (otpResendBtn) {
+    otpResendBtn.disabled = true;
+    otpResendBtn.innerHTML = 'Gửi lại (<span id="otpCountdown">60</span>s)';
+  }
+}
+
+otpResendBtn?.addEventListener("click", () => {
+  resetOtp();
+  startOtpTimer();
+  otpBoxes[0]?.focus();
+});
+
+// ── Bước 2: Xác nhận OTP ──
+otpForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const entered = [...otpBoxes].map((b) => b.value).join("");
+
+  if (entered.length < 6) {
+    shakeOtp();
+    if (otpError) otpError.textContent = "Vui lòng nhập đủ 6 chữ số.";
+    return;
+  }
+
+  if (entered !== DEMO_OTP) {
+    shakeOtp();
+    if (otpError) otpError.textContent = "Mã không đúng. Vui lòng thử lại.";
+    return;
+  }
+
+  clearOtpTimer();
+  const btn = otpForm.querySelector(".auth-submit");
+  btn.classList.add("loading");
+  btn.querySelector(".submit-text").textContent = "Đang xác nhận...";
+
+  setTimeout(() => {
+    btn.classList.remove("loading");
+    btn.querySelector(".submit-text").textContent = "Xác nhận";
+    showPanel("reset", true);
+    setTimeout(() => document.getElementById("newPwInput")?.focus(), 300);
+  }, 900);
+});
+
+function shakeOtp() {
+  otpBoxes.forEach((b) => {
+    b.classList.remove("otp-shake");
+    void b.offsetWidth;
+    b.classList.add("otp-shake");
+  });
+}
+
+// ── Bước 3: Mật khẩu mới ──
+document.getElementById("newPwInput")?.addEventListener("input", function () {
+  if (!newPwStrength) return;
+  const val = this.value;
+  if (!val) { newPwStrength.removeAttribute("data-level"); if (newPwLabel) newPwLabel.textContent = ""; return; }
+  const level = calcStrength(val);
+  newPwStrength.dataset.level = level;
+  if (newPwLabel) newPwLabel.textContent = strengthLabels[level];
+});
+
+newPwForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  let ok = true;
+
+  const pwField  = document.getElementById("np-password");
+  const cfField  = document.getElementById("np-confirm");
+  const pw  = document.getElementById("newPwInput").value;
+  const cf  = document.getElementById("newPwConfirm").value;
+
+  if (!pw || pw.length < 8) { setError(pwField, "Mật khẩu tối thiểu 8 ký tự."); ok = false; }
+  else setValid(pwField);
+
+  if (!cf) { setError(cfField, "Vui lòng xác nhận mật khẩu."); ok = false; }
+  else if (cf !== pw) { setError(cfField, "Mật khẩu không khớp."); ok = false; }
+  else if (pw) setValid(cfField);
+
+  if (!ok) return;
+
+  const btn = newPwForm.querySelector(".auth-submit");
+  btn.classList.add("loading");
+  btn.querySelector(".submit-text").textContent = "Đang cập nhật...";
+
+  setTimeout(() => {
+    showPanel("success", true);
+    // Thanh tiến trình đóng tự động
+    requestAnimationFrame(() => {
+      const bar = document.getElementById("successBar");
+      if (bar) setTimeout(() => { bar.style.width = "100%"; }, 50);
+    });
+    setTimeout(() => closeAuthModal(), 2700);
+  }, 1000);
+});
+
+// ── Mở rộng showPanel để hỗ trợ các panel mới ──
+const _showPanelOrig = showPanel;
+showPanel = function (name, fromRight = true) {
+  const allPanels = [loginPanel, registerPanel, forgotPanel, otpPanel, newPwPanel, successPanel];
+  const map = {
+    login: loginPanel, register: registerPanel,
+    forgot: forgotPanel, otp: otpPanel,
+    reset: newPwPanel, success: successPanel,
+  };
+  const show = map[name];
+  if (!show) return;
+
+  allPanels.forEach((p) => { if (p && p !== show) p.style.display = "none"; });
+  show.style.display = "";
+  show.classList.remove("slide-left");
+  void show.offsetWidth;
+  if (!fromRight) show.classList.add("slide-left");
+};
+
 // ==================== SMOOTH SCROLL ====================
 
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {

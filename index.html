@@ -42,7 +42,53 @@
             <span class="lang-opt">EN</span>
           </div>
           <button class="search-btn"><i class="fas fa-search"></i></button>
-          <button class="user-btn"><i class="fas fa-user"></i></button>
+
+          <!-- User menu -->
+          <div class="user-menu-wrap" id="userMenuWrap">
+            <button class="user-btn" id="userBtn"><i class="fas fa-user"></i></button>
+
+            <div class="user-dropdown" id="userDropdown">
+
+              <!-- Trạng thái: chưa đăng nhập -->
+              <div class="ud-guest" id="udGuest">
+                <div class="ud-header">
+                  <div class="ud-avatar-placeholder"><i class="fas fa-user-circle"></i></div>
+                  <p class="ud-welcome">Xin chào, khách!</p>
+                  <p class="ud-sub">Đăng nhập để trải nghiệm đầy đủ</p>
+                </div>
+                <div class="ud-actions">
+                  <button class="ud-btn ud-btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Đăng nhập
+                  </button>
+                  <button class="ud-btn ud-btn-ghost" id="registerBtn">
+                    <i class="fas fa-user-plus"></i> Đăng ký tài khoản
+                  </button>
+                </div>
+              </div>
+
+              <!-- Trạng thái: đã đăng nhập -->
+              <div class="ud-user" id="udUser">
+                <div class="ud-header">
+                  <div class="ud-avatar" id="udAvatar">TD</div>
+                  <div class="ud-user-info">
+                    <p class="ud-name" id="udName">Thái Dương</p>
+                    <p class="ud-email" id="udEmail">thaiduong@email.com</p>
+                  </div>
+                </div>
+                <div class="ud-divider"></div>
+                <ul class="ud-menu-list">
+                  <li><a href="#"><i class="fas fa-user-edit"></i> Thông tin cá nhân</a></li>
+                  <li><a href="#"><i class="fas fa-heart"></i> Công thức đã lưu</a></li>
+                  <li><a href="#"><i class="fas fa-history"></i> Lịch sử đã xem</a></li>
+                </ul>
+                <div class="ud-divider"></div>
+                <button class="ud-btn ud-btn-logout" id="logoutBtn">
+                  <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                </button>
+              </div>
+
+            </div>
+          </div>
         </div>
       </div>
     </header>
@@ -711,6 +757,282 @@
         <p class="footer-credit">© 2025 · Tác giả: Thái Dương</p>
       </div>
     </footer>
+
+    <!-- ==================== AUTH MODAL ==================== -->
+    <div class="auth-overlay" id="authOverlay">
+      <div class="auth-modal" id="authModal">
+
+        <button class="auth-close" id="authClose" aria-label="Đóng">
+          <i class="fas fa-times"></i>
+        </button>
+
+        <!-- ── ĐĂNG NHẬP ── -->
+        <div class="auth-panel" id="loginPanel">
+          <div class="auth-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="36">
+              <rect width="30" height="20" fill="#DA251D"/>
+              <polygon points="15,3.8 16.4,8 20.7,8 17.3,10.6 18.6,14.8 15,12.2 11.4,14.8 12.7,10.6 9.3,8 13.6,8" fill="#FFFF00"/>
+            </svg>
+            <span>HƯƠNG VỊ VIỆT</span>
+          </div>
+          <h2 class="auth-title">Chào mừng trở lại</h2>
+          <p class="auth-subtitle">Đăng nhập để tiếp tục hành trình ẩm thực</p>
+
+          <form class="auth-form" id="loginForm" novalidate>
+            <div class="auth-field" id="lf-email">
+              <label>Email</label>
+              <div class="field-wrap">
+                <i class="fas fa-envelope field-icon"></i>
+                <input type="email" id="loginEmail" placeholder="email@example.com" autocomplete="email" />
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="auth-field" id="lf-password">
+              <label>Mật khẩu</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" />
+                <button type="button" class="toggle-pw" tabindex="-1"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="auth-row">
+              <label class="auth-checkbox">
+                <input type="checkbox" id="rememberMe" />
+                <span class="checkmark"></span>
+                Ghi nhớ đăng nhập
+              </label>
+              <a href="#" class="auth-forgot">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="auth-submit">
+              <span class="submit-text">Đăng nhập</span>
+              <i class="fas fa-arrow-right submit-arrow"></i>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Chưa có tài khoản?
+            <button type="button" class="switch-btn" id="goRegister">Đăng ký ngay</button>
+          </p>
+        </div>
+
+        <!-- ── ĐĂNG KÝ ── -->
+        <div class="auth-panel" id="registerPanel" style="display:none">
+          <div class="auth-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="36">
+              <rect width="30" height="20" fill="#DA251D"/>
+              <polygon points="15,3.8 16.4,8 20.7,8 17.3,10.6 18.6,14.8 15,12.2 11.4,14.8 12.7,10.6 9.3,8 13.6,8" fill="#FFFF00"/>
+            </svg>
+            <span>HƯƠNG VỊ VIỆT</span>
+          </div>
+          <h2 class="auth-title">Tạo tài khoản</h2>
+          <p class="auth-subtitle">Tham gia cộng đồng ẩm thực Việt Nam</p>
+
+          <form class="auth-form" id="registerForm" novalidate>
+            <div class="auth-field" id="rf-name">
+              <label>Họ và tên</label>
+              <div class="field-wrap">
+                <i class="fas fa-user field-icon"></i>
+                <input type="text" id="regName" placeholder="Nguyễn Văn A" autocomplete="name" />
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="auth-field" id="rf-email">
+              <label>Email</label>
+              <div class="field-wrap">
+                <i class="fas fa-envelope field-icon"></i>
+                <input type="email" id="regEmail" placeholder="email@example.com" autocomplete="email" />
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="auth-field" id="rf-password">
+              <label>Mật khẩu</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="regPassword" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" />
+                <button type="button" class="toggle-pw" tabindex="-1"><i class="fas fa-eye"></i></button>
+              </div>
+              <div class="pw-strength" id="pwStrength">
+                <div class="pw-bars">
+                  <span class="pw-bar"></span>
+                  <span class="pw-bar"></span>
+                  <span class="pw-bar"></span>
+                  <span class="pw-bar"></span>
+                </div>
+                <span class="pw-label" id="pwLabel"></span>
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <div class="auth-field" id="rf-confirm">
+              <label>Xác nhận mật khẩu</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="regConfirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+                <button type="button" class="toggle-pw" tabindex="-1"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="field-error"></span>
+            </div>
+
+            <button type="submit" class="auth-submit">
+              <span class="submit-text">Đăng ký</span>
+              <i class="fas fa-arrow-right submit-arrow"></i>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Đã có tài khoản?
+            <button type="button" class="switch-btn" id="goLogin">Đăng nhập</button>
+          </p>
+        </div>
+
+        <!-- ── QUÊN MẬT KHẨU – Bước 1: Nhập email ── -->
+        <div class="auth-panel" id="forgotPanel" style="display:none">
+          <button type="button" class="auth-back" id="backToLogin">
+            <i class="fas fa-arrow-left"></i> Quay lại
+          </button>
+          <div class="auth-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="36">
+              <rect width="30" height="20" fill="#DA251D"/>
+              <polygon points="15,3.8 16.4,8 20.7,8 17.3,10.6 18.6,14.8 15,12.2 11.4,14.8 12.7,10.6 9.3,8 13.6,8" fill="#FFFF00"/>
+            </svg>
+            <span>HƯƠNG VỊ VIỆT</span>
+          </div>
+          <div class="auth-icon-wrap">
+            <i class="fas fa-lock-open auth-icon-big"></i>
+          </div>
+          <h2 class="auth-title">Quên mật khẩu?</h2>
+          <p class="auth-subtitle">Nhập email của bạn, chúng tôi sẽ gửi mã xác nhận để đặt lại mật khẩu.</p>
+
+          <form class="auth-form" id="forgotForm" novalidate>
+            <div class="auth-field" id="ff-email">
+              <label>Email tài khoản</label>
+              <div class="field-wrap">
+                <i class="fas fa-envelope field-icon"></i>
+                <input type="email" id="forgotEmail" placeholder="email@example.com" autocomplete="email" />
+              </div>
+              <span class="field-error"></span>
+            </div>
+            <button type="submit" class="auth-submit">
+              <span class="submit-text">Gửi mã xác nhận</span>
+              <i class="fas fa-paper-plane submit-arrow"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- ── QUÊN MẬT KHẨU – Bước 2: Nhập OTP ── -->
+        <div class="auth-panel" id="otpPanel" style="display:none">
+          <button type="button" class="auth-back" id="backToForgot">
+            <i class="fas fa-arrow-left"></i> Quay lại
+          </button>
+          <div class="auth-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="36">
+              <rect width="30" height="20" fill="#DA251D"/>
+              <polygon points="15,3.8 16.4,8 20.7,8 17.3,10.6 18.6,14.8 15,12.2 11.4,14.8 12.7,10.6 9.3,8 13.6,8" fill="#FFFF00"/>
+            </svg>
+            <span>HƯƠNG VỊ VIỆT</span>
+          </div>
+          <div class="auth-icon-wrap">
+            <i class="fas fa-envelope-open-text auth-icon-big" style="color:#ff9500"></i>
+          </div>
+          <h2 class="auth-title">Xác nhận email</h2>
+          <p class="auth-subtitle">
+            Mã xác nhận đã gửi đến<br>
+            <strong class="otp-target-email" id="otpTargetEmail">—</strong>
+          </p>
+
+          <form class="auth-form" id="otpForm" novalidate>
+            <div class="otp-group" id="otpGroup">
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input class="otp-box" type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            </div>
+            <p class="otp-hint" id="otpHint">
+              Không nhận được mã?
+              <button type="button" class="otp-resend" id="otpResend" disabled>
+                Gửi lại (<span id="otpCountdown">60</span>s)
+              </button>
+            </p>
+            <span class="field-error otp-error" id="otpError"></span>
+            <button type="submit" class="auth-submit">
+              <span class="submit-text">Xác nhận</span>
+              <i class="fas fa-check submit-arrow"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- ── QUÊN MẬT KHẨU – Bước 3: Mật khẩu mới ── -->
+        <div class="auth-panel" id="newPwPanel" style="display:none">
+          <div class="auth-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 20" width="36">
+              <rect width="30" height="20" fill="#DA251D"/>
+              <polygon points="15,3.8 16.4,8 20.7,8 17.3,10.6 18.6,14.8 15,12.2 11.4,14.8 12.7,10.6 9.3,8 13.6,8" fill="#FFFF00"/>
+            </svg>
+            <span>HƯƠNG VỊ VIỆT</span>
+          </div>
+          <div class="auth-icon-wrap">
+            <i class="fas fa-key auth-icon-big" style="color:#ff9500"></i>
+          </div>
+          <h2 class="auth-title">Mật khẩu mới</h2>
+          <p class="auth-subtitle">Đặt mật khẩu mới cho tài khoản của bạn.</p>
+
+          <form class="auth-form" id="newPwForm" novalidate>
+            <div class="auth-field" id="np-password">
+              <label>Mật khẩu mới</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="newPwInput" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password" />
+                <button type="button" class="toggle-pw" tabindex="-1"><i class="fas fa-eye"></i></button>
+              </div>
+              <div class="pw-strength" id="newPwStrength">
+                <div class="pw-bars">
+                  <span class="pw-bar"></span><span class="pw-bar"></span>
+                  <span class="pw-bar"></span><span class="pw-bar"></span>
+                </div>
+                <span class="pw-label" id="newPwLabel"></span>
+              </div>
+              <span class="field-error"></span>
+            </div>
+            <div class="auth-field" id="np-confirm">
+              <label>Xác nhận mật khẩu mới</label>
+              <div class="field-wrap">
+                <i class="fas fa-lock field-icon"></i>
+                <input type="password" id="newPwConfirm" placeholder="Nhập lại mật khẩu" autocomplete="new-password" />
+                <button type="button" class="toggle-pw" tabindex="-1"><i class="fas fa-eye"></i></button>
+              </div>
+              <span class="field-error"></span>
+            </div>
+            <button type="submit" class="auth-submit">
+              <span class="submit-text">Cập nhật mật khẩu</span>
+              <i class="fas fa-shield-alt submit-arrow"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- ── THÀNH CÔNG ── -->
+        <div class="auth-panel auth-success-panel" id="successPanel" style="display:none">
+          <div class="success-circle">
+            <i class="fas fa-check success-check"></i>
+          </div>
+          <h2 class="auth-title" style="text-align:center">Thành công!</h2>
+          <p class="auth-subtitle" style="text-align:center" id="successMsg">
+            Mật khẩu đã được cập nhật. Đang chuyển hướng...
+          </p>
+          <div class="success-bar-wrap">
+            <div class="success-bar" id="successBar"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
 
     <script src="script.js"></script>
   </body>
